@@ -1,0 +1,21 @@
+name: keepalive
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"   # 毎月1日 9:00 (JST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empty commit to keep scheduled workflows alive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "keepalive"
+          git push
